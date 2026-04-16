@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: mart_customer_segments
+    description: Customer lifetime value and segmentation
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+
+      - name: loyalty_tier
+        tests:
+          - accepted_values:
+              values: ['low', 'medium', 'high', 'vip']
+
+  - name: mart_product_performance
+    description: Product sales and review performance
+
+  - name: mart_sales_trends
+    description: Daily sales trends
+
+  - name: mart_reviews_summary
+    description: Aggregated product reviews
