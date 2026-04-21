@@ -6,7 +6,6 @@ This project demonstrates an end-to-end data engineering pipeline built using mo
 
 The pipeline enables advanced analytics such as customer lifetime value (CLV), product performance, customer segmentation, time-series trends, and anomaly detection.
 
----
 
 ## Architecture
 
@@ -24,7 +23,10 @@ STAGING → INTERMEDIATE → MARTS
 Analytics Tables + Tests + Documentation
 ```
 
----
+* mysql acts as the oltp system
+* streamsets handles ingestion
+* snowflake is the analytical warehouse
+* and dbt is used for transformation and modeling
 
 ## Tech Stack
 
@@ -93,7 +95,6 @@ Configuration highlights:
 * Origin: JDBC Query Consumer (MySQL)
 * Mode: Incremental
 * Offset Columns:
-
   * customers → customer_id
   * products → product_id
   * orders → order_timestamp
@@ -107,7 +108,7 @@ Steps:
 
 1. Create stage
 2. Upload JSON files
-3. Load into raw table
+3. Load into raw table (preserved in `VARIANT` format)
 4. Parse using FLATTEN in dbt
 
 ---
@@ -144,7 +145,7 @@ models/
 
 * Cleans raw data
 * Standardizes column names
-* Parses JSON reviews
+* Parses JSON reviews and flattens them to convert nested data into rows
 
 ---
 
@@ -176,7 +177,7 @@ Final analytics tables used for business insights:
 
 ## Key Metrics
 
-* Customer Lifetime Value (CLV)
+* Customer Lifetime Value (CLV): total spend per customer
 * Average Product Rating
 * Total Revenue
 * Total Orders
@@ -211,6 +212,7 @@ Sales anomalies are identified using statistical thresholds:
 * Spike → above mean + 2 * std deviation
 * Drop → below mean - 2 * std deviation
 
+These advanced analytics help identify unusual spikes or drops in sales
 ---
 
 ## Data Quality Tests
